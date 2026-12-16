@@ -251,3 +251,10 @@ dd {
   margin: 0 0 0.75rem;
   overflow-wrap: anywhere;
 }
+
+/* Sidfot */
+body > footer {
+  border-top: 1px solid var(--color-bg-secondary);
+  padding-block: 1.5rem;
+  text-align: center;
+}
