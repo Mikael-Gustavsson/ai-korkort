@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "questions": [
     {
       "id": "grund-001",
@@ -198,8 +198,8 @@
           "feedback": "Att du får läsa innehållet betyder inte att det får behandlas i AI-verktyget. I brevlådan finns också uppgifter om andra."
         },
         {
-          "text": "Provar kopplingen några dagar och frågar sedan om det är tillåtet",
-          "feedback": "Då har verktyget redan haft tillgång till innehållet. Det går inte att göra ogjort om svaret blir nej."
+          "text": "Avstår från kopplingen, eftersom AI aldrig får läsa e-post",
+          "feedback": "Att avstå är rätt så länge du är osäker, och det är en bra grundinställning. Men det finns inget generellt förbud. E-post kan vara en godkänd källa, och det är myndighetens riktlinjer som avgör. Kontrollera dem innan du väljer bort ett arbetssätt som kan vara tillåtet."
         }
       ],
       "correct": 1,
