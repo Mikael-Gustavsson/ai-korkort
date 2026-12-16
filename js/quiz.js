@@ -2,8 +2,8 @@
 
 export const PASS_RATIO = 0.8;
 
-// Antal frågor per prov. Tre i demon, 20 när frågebanken är klar (F-03).
-export const QUIZ_SIZE = 3;
+// Antal frågor per prov. Fem i demon, 20 när frågebanken är klar (F-03).
+export const QUIZ_SIZE = 5;
 
 // Ordningen ingår i nyckelns format (en byte per område). Ändras den måste
 // formatversionen i certificate.js höjas.

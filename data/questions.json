@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "questions": [
     {
       "id": "grund-001",
@@ -118,6 +118,246 @@
       "source": {
         "title": "Traficom (Finland): Cybersäkerhet för AI-agenter, avsnitt 3 och 5.3",
         "url": "https://www.traficom.fi/files/media/file/Cybers%C3%A4kerhet%20f%C3%B6r%20AI-agenter.pdf"
+      },
+      "reviewed": null
+    },
+    {
+      "id": "ansvar-002",
+      "area": "ansvar",
+      "text": "En AI-agent på din dator vill köra ett kommando som du inte förstår och ber om ditt godkännande. Du har bråttom och agentens tidigare förslag har fungerat bra. Vad gör du?",
+      "options": [
+        {
+          "text": "Godkänner, eftersom agentens tidigare förslag har fungerat",
+          "feedback": "Att det gick bra förut säger inget om nästa kommando. Agenten kan ha missförstått uppgiften eller påverkats av något den har läst."
+        },
+        {
+          "text": "Godkänner, eftersom agenten stoppar farliga kommandon själv",
+          "feedback": "Inbyggda skydd fångar inte allt. Att agenten frågar dig är ett av skydden, och det fungerar bara om du läser."
+        },
+        {
+          "text": "Väntar med att godkänna tills du förstår vad kommandot gör"
+        },
+        {
+          "text": "Väljer att alltid godkänna, så att du slipper fler avbrott",
+          "feedback": "Då tar du bort din egen kontroll även för kommandon som raderar filer eller skickar ut information."
+        }
+      ],
+      "correct": 2,
+      "explanation": "Ett kommando kan ändra eller radera filer, installera program eller skicka information vidare. När agenten frågar är det du som bestämmer om det ska hända, och det går inte alltid att ångra.",
+      "role": "Godkänn bara det du förstår. Be agenten förklara vad kommandot gör och vad som kan gå fel. Är du fortfarande osäker, säg nej och fråga en kollega eller it-supporten.",
+      "source": {
+        "title": "NCSC (Storbritannien): Managing the cyber risk of agentic AI",
+        "url": "https://www.ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-AI"
+      },
+      "reviewed": null
+    },
+    {
+      "id": "sek-003",
+      "area": "sekretess",
+      "text": "Du vill att en AI-agent städar i en gemensam mapp: byter namn på filer, slår ihop dubbletter och tar bort gammalt. Hur börjar du?",
+      "options": [
+        {
+          "text": "Låter agenten arbeta i en kopia och granskar resultatet"
+        },
+        {
+          "text": "Ber agenten att vara försiktig och bara ta bort sådant som är onödigt",
+          "feedback": "Agenten vet inte vad som är onödigt för dina kollegor. Den kan tolka instruktionen på ett annat sätt än du menade."
+        },
+        {
+          "text": "Låter agenten börja direkt, eftersom filer alltid går att återställa",
+          "feedback": "Det är inte säkert. Filer som en agent tar bort hamnar inte alltid i papperskorgen, och ändringar i många filer är svåra att reda ut efteråt."
+        },
+        {
+          "text": "Låter agenten börja direkt, om du har behörighet att ändra i mappen",
+          "feedback": "Behörigheten gör det möjligt, men inte lämpligt. Andra kan behöva filerna, och allmänna handlingar får bara tas bort enligt myndighetens gallringsregler."
+        }
+      ],
+      "correct": 0,
+      "explanation": "En agent som får ändra filer gör det på riktigt och snabbt. Ett missförstånd kan påverka hundratals filer innan någon märker det. Med en kopia kan du se resultatet utan att något går förlorat.",
+      "role": "Kontrollera att materialet får användas i verktyget och kopiera sedan bara det som behövs. Be om en lista på ändringarna innan de görs. Stäm av med dem som använder mappen, och fråga arkivansvarig innan något tas bort för gott.",
+      "source": {
+        "title": "NCSC (Storbritannien): Managing the cyber risk of agentic AI",
+        "url": "https://www.ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-AI"
+      },
+      "reviewed": null
+    },
+    {
+      "id": "data-001",
+      "area": "dataskydd",
+      "text": "Du vill koppla ett godkänt AI-verktyg till din e-post och kalender för att få hjälp att planera veckan. Vad gör du först?",
+      "options": [
+        {
+          "text": "Slår på kopplingen, eftersom AI-verktyget redan är godkänt",
+          "feedback": "Att verktyget är godkänt betyder inte att det får kopplas till andra system. En koppling ger det tillgång till ny information och behöver bedömas för sig."
+        },
+        {
+          "text": "Kontrollerar att myndighetens riktlinjer tillåter kopplingen"
+        },
+        {
+          "text": "Slår på kopplingen, eftersom du ändå får läsa allt i din brevlåda",
+          "feedback": "Att du får läsa innehållet betyder inte att det får behandlas i AI-verktyget. I brevlådan finns också uppgifter om andra."
+        },
+        {
+          "text": "Provar kopplingen några dagar och frågar sedan om det är tillåtet",
+          "feedback": "Då har verktyget redan haft tillgång till innehållet. Det går inte att göra ogjort om svaret blir nej."
+        }
+      ],
+      "correct": 1,
+      "explanation": "En koppling påverkar fler än dig. Verktyget kan komma åt hela brevlådan, även personuppgifter och sekretess som andra har skickat. Ett mejl kan innehålla dolda instruktioner som verktyget följer. Många automatiska sökningar och hämtningar kan också belasta e-postsystemet, särskilt om många medarbetare gör samma sak.",
+      "role": "Läs riktlinjerna och fråga it-supporten eller din chef om kopplingen inte nämns. Är den tillåten, välj den minsta behörighet som räcker, till exempel bara kalendern och bara läsning. Undvik att låta verktyget söka igenom allt eller köra ofta i bakgrunden, och stäng av kopplingen när du inte behöver den.",
+      "source": {
+        "title": "IMY och Digg: Särskilt om användning av allmänt tillgänglig och integrerad generativ AI",
+        "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai/sarskilt-om-anvandning-av-allmant-tillganglig-och-integrerad-generativ-ai"
+      },
+      "reviewed": null
+    },
+    {
+      "id": "data-002",
+      "area": "dataskydd",
+      "text": "Du är på ett möte och vill fota whiteboardtavlan med mobilen så att en AI-app kan sammanfatta den. I appen är du inloggad med ditt privata konto. Vad gör du?",
+      "options": [
+        {
+          "text": "Använder det privata kontot, eftersom det är samma verktyg som på jobbet",
+          "feedback": "Verktyget kan vara detsamma, men avtalet är det inte. Arbetsgivarens villkor och skydd gäller inte i ditt privata konto."
+        },
+        {
+          "text": "Använder det privata kontot och raderar bilden efteråt",
+          "feedback": "Bilden har redan skickats till leverantören. Att du raderar den i appen ändrar inte det."
+        },
+        {
+          "text": "Använder det privata kontot om inga namn syns på tavlan",
+          "feedback": "Även utan namn kan innehållet vara känsligt eller gå att koppla till en person. Arbetsgivaren har heller ingen insyn i ditt privata konto."
+        },
+        {
+          "text": "Använder jobbkontot, om innehållet på tavlan får behandlas där"
+        }
+      ],
+      "correct": 3,
+      "explanation": "Privata konton saknar ofta det avtal om personuppgifter som arbetsgivaren behöver. Om du använder ett sådant konto i jobbet kan arbetsgivaren ändå bli ansvarig, utan att ha insyn eller kontroll.",
+      "role": "Kontrollera vilket konto du är inloggad med innan du fotar, talar in eller klistrar in något från jobbet. Saknar du jobbkonto i mobilen, vänta tills du är vid datorn.",
+      "source": {
+        "title": "IMY och Digg: Särskilt om användning av allmänt tillgänglig och integrerad generativ AI",
+        "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai/sarskilt-om-anvandning-av-allmant-tillganglig-och-integrerad-generativ-ai"
+      },
+      "reviewed": null
+    },
+    {
+      "id": "grund-002",
+      "area": "grunder",
+      "text": "Ett AI-verktyg har skrivit ett skript åt dig. När du testar det gör det vad du bad om. Vad återstår innan det används i verksamheten?",
+      "options": [
+        {
+          "text": "Inget, eftersom testet visar att skriptet är korrekt",
+          "feedback": "Testet visar att skriptet klarade just det fallet. Det kan ändå ha säkerhetsbrister eller göra fel med andra data."
+        },
+        {
+          "text": "Att någon som förstår koden granskar den, även för säkerhet"
+        },
+        {
+          "text": "Att be verktyget intyga att skriptet är säkert",
+          "feedback": "Verktyget kan hjälpa till att hitta fel, men dess försäkran är ingen garanti. Det kan missa sina egna misstag."
+        },
+        {
+          "text": "Att lägga in en kommentar som visar att AI har skrivit koden",
+          "feedback": "Det är bra att vara öppen med det, men en kommentar gör inte koden säkrare."
+        }
+      ],
+      "correct": 1,
+      "explanation": "AI kan skriva kod som ser rätt ut men är osäker, ineffektiv eller bygger på programpaket som inte finns. Det syns sällan i ett enkelt test.",
+      "role": "Använd inte kod i verksamheten som ingen på arbetsplatsen förstår. Testa med påhittade uppgifter, även ovanliga fall. Följ arbetsplatsens regler för ny programvara och bestäm vem som tar hand om skriptet framöver.",
+      "source": {
+        "title": "BSI och ANSSI (Tyskland och Frankrike): AI Coding Assistants, avsnitt 3.3",
+        "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/KI/ANSSI_BSI_AI_Coding_Assistants.pdf?__blob=publicationFile&v=7"
+      },
+      "reviewed": null
+    },
+    {
+      "id": "ansvar-003",
+      "area": "ansvar",
+      "text": "Du ger en AI-agent en lång uppgift och går på lunch. När du kommer tillbaka är rapporten klar och ser proffsig ut. Vad gör du innan du skickar den vidare?",
+      "options": [
+        {
+          "text": "Läser sammanfattningen och skickar rapporten om den verkar rimlig",
+          "feedback": "En sammanfattning kan vara rimlig även när siffror eller källor längre in är fel."
+        },
+        {
+          "text": "Skickar rapporten och skriver att AI har tagit fram den",
+          "feedback": "Öppenhet är bra, men då lämnar du över granskningen till mottagaren. Du ansvarar för det du skickar."
+        },
+        {
+          "text": "Kontrollerar siffror, källor och slutsatser mot underlaget"
+        },
+        {
+          "text": "Ber agenten att kontrollera sin egen rapport och skickar den sedan",
+          "feedback": "Det kan fånga en del fel, men agenten kan upprepa samma misstag. Det ersätter inte din egen kontroll."
+        }
+      ],
+      "correct": 2,
+      "explanation": "När agenten arbetar på egen hand har du inte sett vilka källor den valde, vad den hoppade över eller var den gissade. Ett tidigt fel kan följa med genom hela rapporten, och ett proffsigt utseende säger inget om innehållet.",
+      "role": "Du ansvarar för resultatet på samma sätt som om du hade skrivit det själv. Be agenten redovisa källor och antaganden, dela upp långa uppgifter och stäm av på vägen. Avsätt tid för granskningen.",
+      "source": {
+        "title": "Digg: Inför en AI-policy",
+        "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai/infor-en-ai-policy"
+      },
+      "reviewed": null
+    },
+    {
+      "id": "sek-004",
+      "area": "sekretess",
+      "text": "Du har tagit fram en sammanställning i ett AI-verktyg och vill dela den med en kollega via en länk. Vad kontrollerar du först?",
+      "options": [
+        {
+          "text": "Vem som kan öppna länken och vad som följer med"
+        },
+        {
+          "text": "Att länken är lång och svår att gissa",
+          "feedback": "En lång länk är inget skydd om den skickas vidare. Det viktiga är vem som har behörighet att öppna den."
+        },
+        {
+          "text": "Att kollegan har ett eget konto i samma AI-verktyg",
+          "feedback": "Ett konto säger inget om ifall kollegan får se uppgifterna, eller om fler än kollegan kan öppna länken."
+        },
+        {
+          "text": "Att sammanställningen är färdig och rättstavad",
+          "feedback": "Det är bra för läsaren men skyddar inte uppgifterna."
+        }
+      ],
+      "correct": 0,
+      "explanation": "En delad länk kan ibland öppnas av hela organisationen eller av vem som helst. Ibland följer även konversationen och bifogade filer med, inte bara det färdiga resultatet.",
+      "role": "Dela med namngivna personer när det går, och bara med dem som behöver uppgifterna i sitt arbete. Läs igenom det som följer med. Är du osäker, kopiera ut resultatet och dela det på det sätt som ni brukar.",
+      "source": {
+        "title": "Digg: Identifiera risker för informationssäkerhet vid användningen av generativ AI",
+        "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai/identifiera-risker-for-informationssakerhet-vid-anvandningen-av-generativ-ai"
+      },
+      "reviewed": null
+    },
+    {
+      "id": "off-001",
+      "area": "offentlighet",
+      "text": "Någon begär att få ut det du har skrivit till ett AI-verktyg i ett ärende, och svaren du fick. Hur ser du på det?",
+      "options": [
+        {
+          "text": "Det kan inte lämnas ut, eftersom konversationen är privat",
+          "feedback": "En konversation som du har haft i tjänsten är inte privat bara för att den ligger i ditt konto."
+        },
+        {
+          "text": "Det kan inte lämnas ut, eftersom AI har skrivit svaren",
+          "feedback": "Det avgörande är inte vem eller vad som har skrivit texten, utan om den är en allmän handling hos myndigheten."
+        },
+        {
+          "text": "Allt ska lämnas ut direkt, eftersom det finns hos en myndighet och är offentligt",
+          "feedback": "Allt som finns hos en myndighet är inte allmän handling. Utkast är det ofta inte, och sekretess måste prövas först."
+        },
+        {
+          "text": "Det kan vara allmän handling och behöver prövas innan ni svarar"
+        }
+      ],
+      "correct": 3,
+      "explanation": "Rättsläget är inte helt klart. Digg bedömer att det du skriver till verktyget ofta kan ses som utkast, medan svaren oftare kan vara allmänna handlingar. Det behöver därför prövas i det enskilda fallet, och sekretess kan hindra att något lämnas ut.",
+      "role": "Radera inget när en begäran har kommit in. Kontakta registrator eller jurist direkt, eftersom en begäran ska hanteras skyndsamt. Skriv till AI-verktyget som om någon annan kan komma att läsa det, och för in det som har betydelse för ärendet i ärendet.",
+      "source": {
+        "title": "Digg: Säkerställ sekretess vid användning av generativ AI",
+        "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai/sakerstall-sekretess-vid-anvandning-av-generativ-ai"
       },
       "reviewed": null
     }

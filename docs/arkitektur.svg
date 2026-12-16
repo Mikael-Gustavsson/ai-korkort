@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1750" role="img" aria-labelledby="title desc">
+  <title id="title">AI-körkortets arkitektur, i dag och efter POC:n</title>
+  <desc id="desc">I dag laddas alla filer, även facit och krypteringsnyckeln, ner till medarbetarens och chefens webbläsare. Medarbetarens webbläsare rättar provet och skapar en krypterad nyckel. Medarbetaren lämnar den till chefen, vars webbläsare dekrypterar den. Efter POC:n är planen att en provtjänst har frågebanken, rättar och signerar nyckeln. Inloggning och lärplattform kan läggas till vid behov.</desc>
+  <style>
+    text { font: 17px "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; fill: #262626 }
+    .h1 { font-size: 30px; font-weight: 700; fill: #2a4765 }
+    .h2 { font-size: 24px; font-weight: 700; fill: #2a4765 }
+    .b { font-weight: 700; fill: #2a4765 }
+    .m { text-anchor: middle }
+    .e { text-anchor: end }
+    .panel { fill: #fff; stroke: #ddd8c4 }
+    .box { fill: #f1efe4; stroke: #2a4765; stroke-width: 2 }
+    .step { fill: #fff; stroke: #a9b4c0 }
+    .open { fill: #f7e3e2; stroke: #a8433f; stroke-width: 2 }
+    .safe { fill: #e0ede6; stroke: #3d7a5f; stroke-width: 2 }
+    .option { fill: #fff; stroke: #2a4765; stroke-width: 2; stroke-dasharray: 8 6 }
+    .line { fill: none; stroke: #2a4765; stroke-width: 2.5; marker-end: url(#arrow) }
+    .dash { stroke-dasharray: 8 6 }
+    .person { fill: #2a4765 }
+    .n circle { fill: #a8433f }
+    .n text { fill: #fff; font-weight: 700; text-anchor: middle }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10z" fill="#2a4765"/></marker>
+    <g id="person"><circle cy="-24" r="18"/><path d="M-34 34a34 34 0 0 1 68 0z"/></g>
+    <g id="lock"><path d="M-9 0v-8a9 9 0 0 1 18 0v8" fill="none" stroke="#3d7a5f" stroke-width="4"/><rect x="-15" width="30" height="23" rx="4" fill="#3d7a5f"/></g>
+    <g id="n1" class="n"><circle r="14"/><text y="6">1</text></g>
+    <g id="n2" class="n"><circle r="14"/><text y="6">2</text></g>
+    <g id="n3" class="n"><circle r="14"/><text y="6">3</text></g>
+    <g id="n4" class="n"><circle r="14"/><text y="6">4</text></g>
+  </defs>
+
+  <rect width="1200" height="1750" fill="#f1efe4"/>
+  <text class="h1" x="24" y="52">AI-körkortets arkitektur</text>
+
+  <!-- I dag -->
+  <rect class="panel" x="20" y="76" width="1160" height="680" rx="10"/>
+  <text class="h2" x="44" y="116">I dag: POC</text>
+
+  <rect class="box" x="330" y="136" width="540" height="136" rx="8"/>
+  <text class="b m" x="600" y="164">GitHub Pages</text>
+  <text class="m" x="600" y="188">Levererar bara filer. Sparar inget.</text>
+  <rect class="open" x="344" y="206" width="236" height="50" rx="6"/>
+  <use href="#n1" x="366" y="231"/>
+  <text x="390" y="237">Frågebank med facit</text>
+  <rect class="open" x="594" y="206" width="262" height="50" rx="6"/>
+  <use href="#n2" x="616" y="231"/>
+  <text x="638" y="237">Krypteringsnyckel i koden</text>
+
+  <path class="line" d="M430 272v58"/>
+  <path class="line" d="M770 272v58"/>
+  <text class="m" x="600" y="307">Samma filer laddas ner till båda</text>
+
+  <g class="person"><use href="#person" x="105" y="400"/></g>
+  <use href="#n3" x="148" y="368"/>
+  <text class="b m" x="105" y="462">Medarbetaren</text>
+  <text class="m" x="105" y="486">väljer själv sitt</text>
+  <text class="m" x="105" y="508">kännetecken</text>
+  <path class="line" d="M146 411h40"/>
+
+  <rect class="box" x="190" y="334" width="390" height="216" rx="8"/>
+  <text class="b m" x="385" y="362">Medarbetarens webbläsare</text>
+  <rect class="step" x="206" y="376" width="358" height="68" rx="6"/>
+  <text class="b m" x="385" y="404">Gör provet</text>
+  <text class="m" x="385" y="428">Fem slumpade frågor som rättas här</text>
+  <path class="line" d="M385 444v19"/>
+  <rect class="step" x="206" y="466" width="358" height="68" rx="6"/>
+  <text class="b m" x="385" y="494">Skapar nyckeln vid godkänt</text>
+  <text class="m" x="385" y="518">Krypterar med AES-256-GCM</text>
+
+  <rect class="box" x="620" y="334" width="390" height="216" rx="8"/>
+  <text class="b m" x="815" y="362">Chefens webbläsare</text>
+  <rect class="step" x="636" y="376" width="358" height="68" rx="6"/>
+  <text class="b m" x="815" y="404">Visar innehållet</text>
+  <text class="m" x="815" y="428">Vem det gäller, när och hur det gick</text>
+  <path class="line" d="M815 466v-19"/>
+  <rect class="step" x="636" y="466" width="358" height="68" rx="6"/>
+  <text class="b m" x="815" y="494">Läser nyckeln</text>
+  <text class="m" x="815" y="518">Dekrypterar och upptäcker ändringar</text>
+
+  <path class="line" d="M1010 411h42"/>
+  <g class="person"><use href="#person" x="1095" y="400"/></g>
+  <text class="b m" x="1095" y="462">Chefen</text>
+  <text class="m" x="1095" y="486">känner igen</text>
+  <text class="m" x="1095" y="508">personen och</text>
+  <text class="m" x="1095" y="530">aktiverar kontot</text>
+
+  <path class="line" d="M385 550v50"/>
+  <path class="line" d="M815 602v-48"/>
+  <text class="m" x="600" y="583">Medarbetaren lämnar nyckeln, till exempel i chatt</text>
+
+  <rect class="safe" x="190" y="604" width="820" height="130" rx="8"/>
+  <use href="#lock" x="226" y="634"/>
+  <use href="#n4" x="980" y="634"/>
+  <text class="b" x="260" y="638">Krypterad nyckel som börjar med AIK1</text>
+  <text x="260" y="666">Kännetecken, start- och sluttid, antal rätt per område, frågebankens version</text>
+  <text x="260" y="690">och ett slumpat id.</text>
+  <text x="260" y="718">Svaren på frågorna följer inte med. De lämnar aldrig webbläsaren.</text>
+
+  <!-- Svagheter -->
+  <rect class="panel" x="20" y="776" width="1160" height="212" rx="10"/>
+  <text class="h2" x="44" y="814">Kända svagheter i POC:n</text>
+  <text class="h2" x="580" y="814">Planerad lösning</text>
+  <use href="#n1" x="58" y="844"/>
+  <text x="84" y="850">Alla kan läsa facit</text>
+  <path class="line" d="M520 844h40"/>
+  <text x="580" y="850">Frågebank och rättning flyttas till en provtjänst</text>
+  <use href="#n2" x="58" y="882"/>
+  <text x="84" y="888">Den som läser koden kan tillverka en nyckel</text>
+  <path class="line" d="M520 882h40"/>
+  <text x="580" y="888">Provtjänsten signerar. Den privata nyckeln finns bara där</text>
+  <use href="#n3" x="58" y="920"/>
+  <text x="84" y="926">Det går inte att styrka vem som gjorde provet</text>
+  <path class="line dash" d="M520 920h40"/>
+  <text x="580" y="926">Inloggning, om myndigheten behöver det</text>
+  <use href="#n4" x="58" y="958"/>
+  <text x="84" y="964">En nyckel kan inte följas upp eller återkallas</text>
+  <path class="line dash" d="M520 958h40"/>
+  <text x="580" y="964">Befintlig lärplattform, om myndigheten behöver det</text>
+
+  <!-- Efter POC -->
+  <rect class="panel" x="20" y="1008" width="1160" height="672" rx="10"/>
+  <text class="h2" x="44" y="1048">Efter POC: planerat, inte byggt</text>
+
+  <rect class="option" x="40" y="1068" width="230" height="136" rx="8"/>
+  <use href="#n3" x="64" y="1092"/>
+  <text class="b m" x="155" y="1098">Inloggning</text>
+  <text class="m" x="155" y="1130">Myndighetens egen</text>
+  <text class="m" x="155" y="1154">identitetslösning</text>
+  <path class="line dash" d="M270 1136h56"/>
+
+  <rect class="box" x="330" y="1068" width="540" height="136" rx="8"/>
+  <text class="b m" x="600" y="1096">Provtjänst: en liten server</text>
+  <text class="m" x="600" y="1120">Väljer frågor, tar tid, rättar och signerar. Sparar inget.</text>
+  <rect class="safe" x="344" y="1138" width="236" height="50" rx="6"/>
+  <use href="#n1" x="366" y="1163"/>
+  <text x="390" y="1169">Frågebank med facit</text>
+  <rect class="safe" x="594" y="1138" width="262" height="50" rx="6"/>
+  <use href="#n2" x="616" y="1163"/>
+  <text x="638" y="1169">Privat signeringsnyckel</text>
+
+  <path class="line dash" d="M870 1136h56"/>
+  <rect class="option" x="930" y="1068" width="230" height="136" rx="8"/>
+  <use href="#n4" x="954" y="1092"/>
+  <text class="b m" x="1050" y="1098">Lärplattform</text>
+  <text class="m" x="1045" y="1130">Sparar resultat,</text>
+  <text class="m" x="1045" y="1154">följer upp och</text>
+  <text class="m" x="1045" y="1178">återkallar</text>
+
+  <path class="line" d="M370 1204v76"/>
+  <text class="e" x="358" y="1248">Frågor utan facit</text>
+  <path class="line" d="M410 1284v-76"/>
+  <text x="422" y="1248">Svar</text>
+  <path class="line" d="M500 1204v76"/>
+  <text x="512" y="1248">Signerad nyckel</text>
+
+  <g class="person"><use href="#person" x="105" y="1350"/></g>
+  <text class="b m" x="105" y="1412">Medarbetaren</text>
+  <path class="line" d="M146 1361h40"/>
+
+  <rect class="box" x="190" y="1284" width="390" height="216" rx="8"/>
+  <text class="b m" x="385" y="1312">Medarbetarens webbläsare</text>
+  <rect class="step" x="206" y="1326" width="358" height="68" rx="6"/>
+  <text class="b m" x="385" y="1354">Gör provet</text>
+  <text class="m" x="385" y="1378">Visar frågor och skickar svar</text>
+  <path class="line" d="M385 1394v19"/>
+  <rect class="step" x="206" y="1416" width="358" height="68" rx="6"/>
+  <text class="b m" x="385" y="1444">Tar emot nyckeln vid godkänt</text>
+  <text class="m" x="385" y="1468">Kan inte tillverka eller ändra den</text>
+
+  <rect class="box" x="620" y="1284" width="390" height="216" rx="8"/>
+  <text class="b m" x="815" y="1312">Chefens webbläsare</text>
+  <rect class="step" x="636" y="1326" width="358" height="68" rx="6"/>
+  <text class="b m" x="815" y="1354">Visar innehållet</text>
+  <text class="m" x="815" y="1378">Vem det gäller, när och hur det gick</text>
+  <path class="line" d="M815 1416v-19"/>
+  <rect class="step" x="636" y="1416" width="358" height="68" rx="6"/>
+  <text class="b m" x="815" y="1444">Läser nyckeln</text>
+  <text class="m" x="815" y="1468">Kontrollerar med en publik nyckel</text>
+
+  <path class="line" d="M1010 1361h42"/>
+  <g class="person"><use href="#person" x="1095" y="1350"/></g>
+  <text class="b m" x="1095" y="1412">Chefen</text>
+
+  <path class="line" d="M385 1500v50"/>
+  <path class="line" d="M815 1552v-48"/>
+  <text class="m" x="600" y="1533">Medarbetaren lämnar nyckeln, som i dag</text>
+
+  <rect class="safe" x="190" y="1554" width="820" height="106" rx="8"/>
+  <path d="m212 1582 10 10 18-20" fill="none" stroke="#3d7a5f" stroke-width="5"/>
+  <text class="b" x="260" y="1588">Signerad nyckel</text>
+  <text x="260" y="1616">Samma innehåll som i dag, men bara provtjänsten kan skapa den.</text>
+  <text x="260" y="1642">Signerad betyder inte hemlig: den som har nyckeln kan läsa innehållet.</text>
+
+  <!-- Förklaring -->
+  <rect class="open" x="24" y="1703" width="30" height="22" rx="4"/>
+  <text x="64" y="1720">Läsbart för alla</text>
+  <rect class="safe" x="230" y="1703" width="30" height="22" rx="4"/>
+  <text x="270" y="1720">Skyddat: krypterat, signerat eller bara på servern</text>
+  <rect class="option" x="700" y="1703" width="30" height="22" rx="4"/>
+  <text x="740" y="1720">Bara vid behov</text>
+</svg>
