@@ -2,6 +2,8 @@
 
 Statiskt kunskapsprov om AI för medarbetare på svenska myndigheter. Den som blir godkänd får en krypterad nyckel som chefen läser på samma sida. Ingen server, databas eller lagring.
 
+**Sidan:** <https://mikael-gustavsson.github.io/ai-korkort/>
+
 - [Kravspecifikation](docs/SRS.md)
 - [Projektspecifikation](docs/projektspecifikation.md)
 
@@ -25,7 +27,7 @@ Kräver Node 22 eller senare. Inga paket behöver installeras.
 
 ## Publicera
 
-Välj **GitHub Actions** som källa under Settings → Pages i repot. Varje push till `main` testas och publiceras sedan.
+Varje push till `main` testas och publiceras automatiskt med GitHub Actions.
 
 ## Status
 

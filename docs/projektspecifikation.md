@@ -60,7 +60,7 @@ tests/                  Tester med Nodes inbyggda testkörare
 
 ## 3. Faser
 
-**Status 2026-12-16:** Fas 1 är byggd och testad lokalt i Chrome 159, Edge 159, Firefox 162 och WebKit 27.2 (Safaris motor). Nycklar kan läsas mellan alla fyra. Uppföljningen från fas 2 (F-08, F-09, F-15 till F-17) och utseendet är också klara. Publicering till GitHub Pages och kontroll i riktig Safari återstår.
+**Status 2026-12-16:** Fas 1 är klar och [publicerad](https://mikael-gustavsson.github.io/ai-korkort/). Den publicerade sidan är testad i Chrome 159, Edge 159, Firefox 162 och WebKit 27.2 (Safaris motor). Nycklar kan läsas mellan alla fyra. Uppföljningen från fas 2 (F-08, F-09, F-15 till F-17) och utseendet är också klara. Kontroll i riktig Safari återstår.
 
 Faserna bygger på varandra, men frågearbetet i fas 3 kan börja parallellt med fas 1 när JSON-formatet är bestämt.
 
