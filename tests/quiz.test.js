@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { AREAS, createQuiz, grade, shuffle } from '../js/quiz.js';
+import { AREAS, QUIZ_SIZE, createQuiz, grade, shuffle } from '../js/quiz.js';
 
 const bank = JSON.parse(await readFile(new URL('../data/questions.json', import.meta.url), 'utf8'));
 const questions = n => Array.from({ length: n }, (_, i) => ({
@@ -10,13 +10,13 @@ const questions = n => Array.from({ length: n }, (_, i) => ({
 const answer = (quiz, right) => quiz.map(({ options }, i) => options.findIndex(({ correct }) => correct === (i < right)));
 
 test('gränsen för godkänt är 80 procent', () => {
-  const quiz = createQuiz(questions(20));
+  const quiz = createQuiz(questions(20), 20);
   assert.equal(grade(quiz, answer(quiz, 16)).passed, true);
   assert.equal(grade(quiz, answer(quiz, 15)).passed, false);
 });
 
 test('rättning per område summerar till totalen', () => {
-  const quiz = createQuiz(questions(20));
+  const quiz = createQuiz(questions(20), 20);
   const result = grade(quiz, answer(quiz, 13));
   assert.equal(result.correct, 13);
   assert.equal(result.total, 20);
@@ -36,6 +36,17 @@ test('slumpningen behåller alla element och är jämnt fördelad', () => {
     counts[result.indexOf(0)]++;
   }
   for (const count of counts) assert.ok(Math.abs(count - 2000) < 250, `${counts}`);
+});
+
+test('provet är ett slumpat urval utan dubbletter där alla frågor kan komma med', () => {
+  const seen = new Set();
+  for (let i = 0; i < 200; i++) {
+    const ids = createQuiz(bank.questions).map(({ id }) => id);
+    assert.equal(ids.length, QUIZ_SIZE);
+    assert.equal(new Set(ids).size, QUIZ_SIZE);
+    ids.forEach(id => seen.add(id));
+  }
+  assert.equal(seen.size, bank.questions.length);
 });
 
 test('frågebanken har rätt format', () => {

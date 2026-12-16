@@ -31,4 +31,4 @@ Varje push till `main` testas och publiceras automatiskt med GitHub Actions.
 
 ## Status
 
-Fas 1 är klar, och uppföljningen efter provet från fas 2. De tre testfrågorna är ännu inte sakgranskade (`"reviewed": null`).
+Fas 1 är klar, och uppföljningen efter provet från fas 2. Varje prov visar tre frågor (`QUIZ_SIZE` i `js/quiz.js`) som slumpas ur banken med fyra testfrågor. Testfrågorna är ännu inte sakgranskade (`"reviewed": null`).

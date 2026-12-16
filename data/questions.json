@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "questions": [
     {
       "id": "grund-001",
@@ -88,6 +88,36 @@
       "source": {
         "title": "Digg och IMY: Säkerställ sekretess vid användning av generativ AI",
         "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai/sakerstall-sekretess-vid-anvandning-av-generativ-ai"
+      },
+      "reviewed": null
+    },
+    {
+      "id": "sek-002",
+      "area": "sekretess",
+      "text": "Du har en godkänd AI-agent på din dator och ber den sammanställa dokumenten i en projektmapp. Agenten kan läsa samma filer som du. Vad behöver du tänka på?",
+      "options": [
+        {
+          "text": "Agenten läser bara de filer som du nämner i din uppmaning",
+          "feedback": "Din uppmaning är ingen spärr. Agenten kan själv öppna andra filer som den tror är relevanta, om den har behörighet till dem."
+        },
+        {
+          "text": "Det som agenten läser stannar på datorn, eftersom den körs där",
+          "feedback": "Att agenten körs på din dator betyder inte att AI-modellen gör det. Ofta skickas innehållet i filerna till en tjänst hos leverantören."
+        },
+        {
+          "text": "Agenten kan skada något först när den får ändra eller ta bort filer",
+          "feedback": "Det räcker att agenten får läsa. Känsliga uppgifter kan följa med till AI-tjänsten eller hamna i resultatet, och text i en fil kan påverka vad agenten gör."
+        },
+        {
+          "text": "Agenten kan få med sig känsliga uppgifter och påverkas av dolda instruktioner i filerna"
+        }
+      ],
+      "correct": 3,
+      "explanation": "En agent kan läsa allt som den har behörighet till, till exempel personuppgifter, lösenord i en textfil eller ett ärende som råkar ligga i samma mapp. Den kan också ta text i ett dokument, ett mejl eller på en webbsida för en instruktion och följa den. Det kallas promptinjektion.",
+      "role": "Du bestämmer vad agenten kommer åt. Ge den en egen mapp med bara det material som uppgiften kräver, inte hela datorn eller alla gemensamma mappar. Kontrollera att materialet får användas i verktyget. Läs vad agenten vill göra innan du godkänner det, och avbryt och säg till om den gör något oväntat.",
+      "source": {
+        "title": "Traficom (Finland): Cybersäkerhet för AI-agenter, avsnitt 3 och 5.3",
+        "url": "https://www.traficom.fi/files/media/file/Cybers%C3%A4kerhet%20f%C3%B6r%20AI-agenter.pdf"
       },
       "reviewed": null
     }

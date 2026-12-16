@@ -2,7 +2,7 @@
 // All text skrivs med textContent: även en nyckel som går att läsa är opålitlig indata.
 
 import { aliasProblem, createKey, normalizeAlias, readKey } from './certificate.js';
-import { AREAS, createQuiz, grade, requiredCorrect, sum } from './quiz.js';
+import { AREAS, QUIZ_SIZE, createQuiz, grade, requiredCorrect, sum } from './quiz.js';
 
 const $ = id => document.getElementById(id);
 const views = ['start', 'quiz', 'result', 'validate'].map($);
@@ -221,7 +221,8 @@ try {
   const response = await fetch('data/questions.json');
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   bank = await response.json();
-  $('start-count').textContent = bank.questions.length;
+  $('start-count').textContent = Math.min(QUIZ_SIZE, bank.questions.length);
+  $('bank-count').textContent = bank.questions.length;
 } catch (error) {
   console.error(error);
   $('start-form').replaceChildren('Frågorna kunde inte laddas. Ladda om sidan och försök igen.');

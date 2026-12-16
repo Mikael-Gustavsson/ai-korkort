@@ -2,6 +2,9 @@
 
 export const PASS_RATIO = 0.8;
 
+// Antal frågor per prov. Tre i demon, 20 när frågebanken är klar (F-03).
+export const QUIZ_SIZE = 3;
+
 // Ordningen ingår i nyckelns format (en byte per område). Ändras den måste
 // formatversionen i certificate.js höjas.
 export const AREAS = [
@@ -31,9 +34,9 @@ export function shuffle(items) {
   return result;
 }
 
-// Fas 1 använder alla frågor i banken. Urval per område (F-03) kommer i fas 2.
-export function createQuiz(questions) {
-  return shuffle(questions).map(question => ({
+// Slumpar frågor ur hela banken. Fördelning per område (F-03) kräver fler frågor.
+export function createQuiz(questions, size = QUIZ_SIZE) {
+  return shuffle(questions).slice(0, size).map(question => ({
     ...question,
     options: shuffle(question.options.map((option, index) => ({
       ...option,
