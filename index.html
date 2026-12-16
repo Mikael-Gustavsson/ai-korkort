@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kunskapsprov om AI för medarbetare på svenska myndigheter. POC.">
+  <title>AI-körkort (POC)</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="css/mvp.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Huvudmeny">
+      <a href="#prov">AI-körkort</a>
+      <ul>
+        <li><a href="#prov">Gör provet</a></li>
+        <li><a href="#validera">Läs en nyckel</a></li>
+      </ul>
+    </nav>
+    <h1>AI-körkort</h1>
+    <p>Kunskapsprov om AI för medarbetare på svenska myndigheter. Det här är en POC med testfrågor, inte en officiell certifiering.</p>
+  </header>
+
+  <main>
+    <noscript><p><strong>Sidan behöver JavaScript.</strong> Provet rättas och nyckeln skapas i din webbläsare.</p></noscript>
+
+    <section id="start" aria-labelledby="start-title" hidden>
+      <h2 id="start-title" tabindex="-1">Gör provet</h2>
+      <p>Provet har <span id="start-count"></span> frågor och ingen tidsgräns. Du behöver minst 80 procent rätt. Blir du godkänd får du en nyckel att lämna till din chef.</p>
+      <form id="start-form">
+        <label for="alias">Vem är du?</label>
+        <p id="alias-help">Skriv något som räcker för att din chef ska förstå vem du är, till exempel ”micke på våning 2”. Skriv inte fullständigt namn, personnummer, e-postadress eller användarnamn.</p>
+        <input type="text" id="alias" required maxlength="60" autocomplete="off" aria-describedby="alias-help">
+        <button>Fortsätt</button>
+      </form>
+      <p>Sidan sparar inte dina svar eller det du skriver. GitHub, där sidan ligger, loggar besökares IP-adresser av säkerhetsskäl.</p>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-title" hidden>
+      <h2 id="quiz-title" tabindex="-1">Frågor</h2>
+      <p>Svara på alla frågor och lämna sedan in. Om du laddar om sidan försvinner svaren.</p>
+      <form id="quiz-form" novalidate>
+        <div id="questions"></div>
+        <p id="quiz-error" role="alert"></p>
+        <button>Lämna in</button>
+      </form>
+    </section>
+
+    <section id="result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1"></h2>
+      <p id="result-score"></p>
+      <p id="result-next"></p>
+      <div id="result-key" hidden>
+        <label for="key-output">Din nyckel</label>
+        <textarea id="key-output" rows="4" readonly spellcheck="false" aria-describedby="key-help"></textarea>
+        <p id="key-help">Kopiera nyckeln och lämna den till din chef, som läser den under ”Läs en nyckel” här på sidan. Spara den nu, den går inte att hämta igen. Alla som har nyckeln kan läsa kännetecken, tider och resultat i den.</p>
+      </div>
+
+      <div id="missed" hidden>
+        <h3>Det här missade du</h3>
+        <div id="missed-list"></div>
+      </div>
+
+      <h3>Din roll när du använder AI</h3>
+      <ul>
+        <li><strong>Du väljer vad som lämnas ut.</strong> Tänk efter vad texten innehåller innan du skickar den till en AI-tjänst.</li>
+        <li><strong>Du granskar.</strong> AI ger förslag. Kontrollera fakta mot källan innan du använder dem.</li>
+        <li><strong>Du kan förklara.</strong> Använd bara det du själv förstår och kan stå för.</li>
+        <li><strong>Du frågar.</strong> Ta reda på vad som gäller på din arbetsplats när du är osäker.</li>
+      </ul>
+
+      <details id="correct" hidden>
+        <summary>Läs mer om frågorna du svarade rätt på</summary>
+        <div id="correct-list"></div>
+      </details>
+
+      <button type="button" id="restart">Gör ett nytt prov</button>
+    </section>
+
+    <section id="validate" aria-labelledby="validate-title" hidden>
+      <h2 id="validate-title" tabindex="-1">Läs en nyckel</h2>
+      <p>För dig som är chef. Klistra in nyckeln du har fått för att se vem som har gjort provet, när och med vilket resultat.</p>
+      <form id="validate-form">
+        <label for="key-input">Nyckel</label>
+        <textarea id="key-input" rows="4" required spellcheck="false" autocomplete="off"></textarea>
+        <button>Läs nyckeln</button>
+      </form>
+      <output id="validate-output" for="key-input"></output>
+    </section>
+  </main>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Förstår din chef vem du är?</h2>
+    <p>Du har skrivit: <strong id="confirm-alias"></strong></p>
+    <p>Du kan inte ändra det när provet har startat.</p>
+    <form method="dialog">
+      <button value="start">Ja, starta provet</button>
+      <button value="cancel">Nej, ändra</button>
+    </form>
+  </dialog>
+
+  <template id="question-template">
+    <fieldset>
+      <legend></legend>
+    </fieldset>
+  </template>
+
+  <template id="option-template">
+    <label><input type="radio" required><span></span></label>
+  </template>
+
+  <template id="review-template">
+    <article>
+      <h4></h4>
+      <p data-field="answer"><strong>Ditt svar:</strong> <span></span></p>
+      <p data-field="feedback"></p>
+      <p data-field="correct"><strong>Rätt svar:</strong> <span></span></p>
+      <p data-field="explanation"></p>
+      <aside>
+        <p data-field="role"><strong>Din roll:</strong> <span></span></p>
+      </aside>
+      <p>Läs mer: <a target="_blank" rel="noopener"></a> (öppnas i ny flik)</p>
+    </article>
+  </template>
+
+  <template id="certificate-template">
+    <h3></h3>
+    <p></p>
+    <dl>
+      <dt>Kännetecken</dt><dd data-field="alias"></dd>
+      <dt>Startade</dt><dd><time data-field="startedAt"></time></dd>
+      <dt>Lämnade in</dt><dd><time data-field="finishedAt"></time></dd>
+      <dt>Tidsåtgång</dt><dd data-field="duration"></dd>
+      <dt>Resultat</dt><dd data-field="score"></dd>
+      <dt>Per område</dt><dd><ul data-field="areas"></ul></dd>
+      <dt>Gäller till och med</dt><dd><time data-field="expiresAt"></time></dd>
+    </dl>
+  </template>
+</body>
+</html>

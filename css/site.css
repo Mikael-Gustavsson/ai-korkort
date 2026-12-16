@@ -1,0 +1,253 @@
+/* Samma utseende som prao-its: Umeå universitets färger ovanpå MVP.css.
+   Text har minst 4,5:1 i kontrast. --color-text-secondary används bara på vitt. */
+:root {
+  --umu-blue: #2a4765;
+  --umu-web-blue: #006699;
+  --umu-pink: #eabab9;
+  --umu-cream: #f1efe4;
+  --umu-green: #73a790;
+  --umu-orange: #d7b17c;
+  --color-accent: #eabab933;
+  --color-bg-secondary: #ddd8c4;
+  --color-link: var(--umu-web-blue);
+  --color-scrollbar: #a3c1b1;
+  --color-secondary: var(--umu-blue);
+  --color-secondary-accent: #73a79026;
+  --color-shadow: #e8e4d2;
+  --color-table: var(--umu-blue);
+  --color-text: #262626;
+  --color-text-secondary: #65718b;
+}
+
+:focus-visible {
+  outline: 3px solid var(--umu-blue);
+  outline-offset: 3px;
+}
+
+body {
+  background: var(--umu-cream);
+}
+
+/* Sidhuvud */
+body > header {
+  background: var(--umu-blue);
+  border-bottom: 6px solid var(--umu-pink);
+  color: #fff;
+  max-width: none;
+  padding: 1.25rem max(1rem, calc((100% - var(--width-content)) / 2)) 2rem;
+}
+
+body > header :focus-visible {
+  outline-color: var(--umu-pink);
+}
+
+body > header h1 {
+  font-size: 2.6rem;
+  margin: 0.5rem 0;
+}
+
+body > header p {
+  color: var(--umu-cream);
+  font-size: 1.15rem;
+  margin: 0.5rem auto;
+  max-width: var(--width-card-wide);
+}
+
+nav {
+  border-bottom: 1px solid #ffffff33;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+nav ul li {
+  margin: 0;
+  padding: 0;
+  width: auto;
+}
+
+nav a,
+nav a:visited {
+  color: #fff;
+  text-decoration: none;
+}
+
+nav > a {
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+}
+
+nav ul li a {
+  border-radius: var(--border-radius);
+  padding: 0.3rem 0.8rem;
+}
+
+nav ul li a:hover,
+nav ul li a[aria-current="page"] {
+  background: var(--umu-pink);
+  color: var(--umu-blue);
+  filter: none;
+}
+
+/* Vyer som kort */
+main {
+  max-width: var(--width-card-wide);
+  padding-top: 2rem;
+}
+
+main > section {
+  background: var(--color-bg);
+  border-radius: var(--border-radius);
+  border-top: 5px solid var(--umu-green);
+  box-shadow: var(--box-shadow) var(--color-shadow);
+  display: block;
+  padding: 1.5rem clamp(1rem, 4vw, 2rem);
+}
+
+main > section[hidden] {
+  display: none;
+}
+
+#quiz {
+  border-top-color: var(--umu-orange);
+}
+
+#result {
+  border-top-color: var(--umu-pink);
+}
+
+#validate {
+  border-top-color: var(--umu-web-blue);
+}
+
+h2,
+h4 {
+  color: var(--umu-blue);
+}
+
+h2 {
+  margin-top: 0;
+}
+
+h3 {
+  color: var(--umu-web-blue);
+  margin-top: 2rem;
+}
+
+h4 {
+  margin: 0;
+}
+
+li::marker {
+  color: var(--umu-green);
+}
+
+/* Uppföljning */
+article {
+  border-top: 1px solid var(--color-bg-secondary);
+  padding: 1.25rem 0;
+}
+
+article aside {
+  background: var(--color-secondary-accent);
+  border: 0;
+  border-left: 4px solid var(--umu-green);
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  box-shadow: none;
+  box-sizing: border-box;
+  margin: 1rem 0;
+  padding: 0.25rem 1rem;
+  width: 100%;
+}
+
+article aside:hover {
+  box-shadow: none;
+}
+
+article a {
+  display: inline;
+}
+
+details {
+  border-left: 4px solid var(--umu-green);
+  padding: 0.5rem 1rem;
+}
+
+details summary {
+  color: var(--umu-blue);
+}
+
+/* Formulär. Kortet runt vyn räcker som ram. */
+form {
+  border: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0;
+}
+
+fieldset {
+  border: 0;
+  margin: 0 0 2rem;
+  min-width: 0;
+  padding: 0;
+}
+
+legend {
+  font-weight: bold;
+  padding: 0;
+}
+
+fieldset label {
+  align-items: baseline;
+  display: flex;
+  font-weight: normal;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.5rem 0;
+}
+
+fieldset input {
+  accent-color: var(--umu-web-blue);
+  margin: 0;
+}
+
+input,
+textarea {
+  border-color: #767676;
+}
+
+input[type="text"],
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+textarea {
+  font-family: monospace;
+  resize: vertical;
+}
+
+dialog {
+  border-top: 5px solid var(--umu-green);
+  box-sizing: border-box;
+  max-width: min(32rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+}
+
+dt {
+  font-weight: bold;
+}
+
+dd {
+  margin: 0 0 0.75rem;
+  overflow-wrap: anywhere;
+}

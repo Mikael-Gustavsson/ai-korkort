@@ -1,0 +1,95 @@
+{
+  "version": 2,
+  "questions": [
+    {
+      "id": "grund-001",
+      "area": "grunder",
+      "text": "En AI-tjänst svarar säkert och välformulerat på en fråga om en lag. Hur bör du se på svaret?",
+      "options": [
+        {
+          "text": "Det är korrekt, eftersom tjänsten annars hade sagt att den var osäker",
+          "feedback": "AI-tjänster markerar inte alltid när de är osäkra. Ett fel kan låta precis lika säkert som ett riktigt svar."
+        },
+        {
+          "text": "Det är korrekt om du får samma svar när du frågar en gång till",
+          "feedback": "Tjänsten kan upprepa samma fel. Att svaret återkommer visar inte att det stämmer."
+        },
+        {
+          "text": "Det kan vara fel och behöver kontrolleras mot lagtexten"
+        },
+        {
+          "text": "Det kan bara vara fel om du skrev frågan otydligt",
+          "feedback": "En tydlig fråga ger ofta ett bättre svar, men tjänsten kan ändå hitta på."
+        }
+      ],
+      "correct": 2,
+      "explanation": "Generativ AI tar fram text som är sannolik, inte text som är kontrollerad. Den kan hitta på paragrafer, rättsfall och källor. Det kallas ofta hallucination.",
+      "role": "Se svaret som ett utkast från någon som kan ha fel. Gå till lagtexten eller en annan ursprungskälla innan du använder uppgiften i ett ärende eller ger den vidare.",
+      "source": {
+        "title": "Digg och IMY: Beslut med stöd av generativ AI bör ha mänsklig kontroll",
+        "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai/beslut-med-stod-av-generativ-ai-bor-ha-mansklig-kontroll"
+      },
+      "reviewed": null
+    },
+    {
+      "id": "ansvar-001",
+      "area": "ansvar",
+      "text": "Du använder ett godkänt AI-verktyg för att ta fram ett utkast till ett beslut. Vem ansvarar för att innehållet i beslutet stämmer?",
+      "options": [
+        {
+          "text": "Leverantören av AI-verktyget",
+          "feedback": "Leverantören ansvarar för sin tjänst, men känner inte ärendet och fattar inte beslutet."
+        },
+        {
+          "text": "Myndigheten och den som fattar beslutet"
+        },
+        {
+          "text": "Ingen, så länge det framgår att AI har använts",
+          "feedback": "Det är bra att vara öppen med att AI har använts, men det tar inte bort ansvaret för innehållet."
+        },
+        {
+          "text": "It-avdelningen som godkände verktyget",
+          "feedback": "Ett godkännande betyder att verktyget får användas. Det betyder inte att allt som verktyget skriver är rätt."
+        }
+      ],
+      "correct": 1,
+      "explanation": "Ansvaret flyttas inte till verktyget. En människa behöver granska underlaget, och myndigheten ska kunna förklara varför beslutet blev som det blev.",
+      "role": "Läs utkastet kritiskt och jämför med underlaget i ärendet. Kan du inte själv förklara varför beslutet är rätt är det inte färdigt.",
+      "source": {
+        "title": "Digg och IMY: Beslut med stöd av generativ AI bör ha mänsklig kontroll",
+        "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai/beslut-med-stod-av-generativ-ai-bor-ha-mansklig-kontroll"
+      },
+      "reviewed": null
+    },
+    {
+      "id": "sek-001",
+      "area": "sekretess",
+      "text": "Du vill att en öppen AI-tjänst sammanfattar ett ärende med sekretessbelagda uppgifter. Myndigheten har inte godkänt tjänsten. Vad gör du?",
+      "options": [
+        {
+          "text": "Avstår från att lägga in uppgifterna och använder ett godkänt arbetssätt"
+        },
+        {
+          "text": "Lägger in texten men raderar chatten efteråt",
+          "feedback": "Uppgifterna har redan lämnat myndigheten när du skickar texten. Det går inte att ångra genom att radera chatten."
+        },
+        {
+          "text": "Lägger in texten om tjänsten kräver inloggning",
+          "feedback": "Inloggning skyddar ditt konto. Den hindrar inte att leverantören får del av uppgifterna."
+        },
+        {
+          "text": "Lägger in texten och ber tjänsten att inte spara den",
+          "feedback": "En uppmaning i chatten är inget avtal och ändrar inte hur leverantören hanterar texten."
+        }
+      ],
+      "correct": 0,
+      "explanation": "Uppgifterna kan röjas redan när de skickas till tjänsten. Att verktyget är lätt att komma åt betyder inte att det är tillåtet för alla sorters uppgifter.",
+      "role": "Fundera på vad texten innehåller innan du klistrar in den. Ansvaret kan falla på dig som lämnar ut uppgiften, inte på den som tillhandahåller verktyget. Fråga din chef om du är osäker på vad som gäller.",
+      "source": {
+        "title": "Digg och IMY: Säkerställ sekretess vid användning av generativ AI",
+        "url": "https://www.digg.se/ai-for-offentlig-forvaltning/riktlinjer-for-generativ-ai/sakerstall-sekretess-vid-anvandning-av-generativ-ai"
+      },
+      "reviewed": null
+    }
+  ]
+}
